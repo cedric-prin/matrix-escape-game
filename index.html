@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matrix Escape – Terminal d'accès</title>
+  <meta name="description" content="Mini page d'escape game thème Matrix / hacker." />
+  <link rel="stylesheet" href="public/css/style.css" />
+</head>
+<body>
+  <button id="downloadFab" class="download-fab" aria-label="Télécharger l'indice" title="Télécharger l'indice">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M5 20h14v-2H5v2Zm7-18l-5 5h3v6h4V7h3l-5-5Z"/>
+    </svg>
+    <span class="badge-mini">Téléchargement</span>
+  </button>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="overlay-effects" aria-hidden="true"></div>
+ 
+  <!-- Bouton Indice (débloqué après le décompte) -->
+  <button id="hintFab" class="hint-fab" aria-live="polite" aria-label="Indice verrouillé" disabled>
+    <!-- icône ampoule -->
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M9 21h6v-1H9v1Zm3-20a7 7 0 0 0-4.94 11.94c.53.53.94 1.17 1.19 1.88l.28.78h7l.28-.78c.25-.71.66-1.35 1.19-1.88A7 7 0 0 0 12 1Zm0 2a5 5 0 0 1 3.54 8.54c-.76.76-1.32 1.69-1.66 2.72H10.1c-.34-1.03-.9-1.96-1.66-2.72A5 5 0 0 1 12 3Z"/>
+    </svg>
+    <span id="hintTimer" class="badge-mini">--</span>
+  </button>
+ 
+  <main class="console" role="main">
+    <div class="header">
+      <div class="leds" aria-hidden="true"><span class="led"></span><span class="led"></span><span class="led"></span></div>
+      <div class="title">// ACCESS NODE: <span class="accent">TRINITY_GATE</span></div>
+      <div class="badge"> MyDigitalSchool </div>
+    </div>
+ 
+    <section class="term" id="term" aria-live="polite" aria-label="Terminal de connexion">
+      <p class="line muted">[BOOT] Initialisation du noyau… ok</p>
+      <p class="line muted">[NET] Liaison chiffrée établie… ok</p>
+      <p class="line">Bienvenue, opérateur. Tape <span class="accent">help</span> pour l'aide.</p>
+    </section>
+ 
+    <div class="input-row" role="form" aria-label="Soumettre un mot de passe">
+      <input id="cmd" type="text" inputmode="latin" autocomplete="off" placeholder="commande ou mot de passe" aria-label="Champ de commande" />
+      <button id="run" type="button" aria-label="Exécuter">Exécuter</button>
+    </div>
+ 
+    <div class="footer">
+      <span class="badge">TROUVEZ LE CODE SECRET !</span>
+    </div>
+  </main>
+  <script defer src="public/js/main.js"></script>
+</body>
+</html>

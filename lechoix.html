@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Choix – Matrix</title>
+  <meta name="description" content="Choisis la pilule bleue ou la pilule rouge." />
+  <link rel="stylesheet" href="public/css/style3.css" />
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="overlay-effects" aria-hidden="true"></div>
+  <main class="content" role="main" aria-label="Choix Matrix">
+    <header class="bar">
+      <h1 class="title">Fais ton choix !</h1>
+    </header>
+    <section class="hotspot-stage" aria-label="Choix sur l'image">
+      <img id="choiceImage" class="hotspot-image" src="public/images/image_pilule.jpg" alt="Deux mains tenant une pilule bleue et une pilule rouge" />
+      <div id="hotspotLayer" class="hotspot-layer" aria-hidden="false">
+        <a class="pill-link pill-link-red" href="win.html" aria-label="Choisir la pilule rouge" title="Pilule rouge" style="--x:33.6%; --y:45.3%"></a>
+        <a class="pill-link pill-link-blue" href="#bleue" aria-label="Choisir la pilule bleue" title="Pilule bleue" style="--x:65.2%; --y:50.9%"></a>
+        <div id="blueMsg" class="pill-msg" role="status" aria-live="polite" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <script defer src="public/js/main3.js"></script>
+</body>
+</html>

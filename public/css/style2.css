@@ -1,0 +1,117 @@
+:root{
+  --bg:#000000;
+  --fg:#33ff66; /* vert phosphore CRT */
+  --accent:#33ff66;
+  --glass: rgba(0, 24, 12, .25);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background: var(--bg);
+  color:var(--fg); font-family: "IBM Plex Mono", "Consolas", "Courier New", monospace;
+  overflow:hidden;
+  text-shadow: 0 0 6px rgba(51,255,102,.3), 0 0 12px rgba(51,255,102,.15);
+}
+
+#matrix{ position:fixed; inset:0; z-index:0; opacity:.05; }
+
+/* Hint floating button (aligné avec le style du niveau 1) */
+.hint-fab{
+  position:fixed; top:16px; right:35px; z-index:3;
+  width:46px; height:46px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, rgba(0,255,160,.25), rgba(0,255,160,.15));
+  border:1px solid rgba(0,255,160,.45); color:var(--fg);
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,255,150,.12);
+  cursor: not-allowed; opacity:.6;
+}
+.hint-fab svg{ display:block }
+.hint-fab[disabled]{ filter:grayscale(0.2); }
+.hint-fab .badge-mini{
+  position:absolute; bottom:-6px; right:-6px; font-size:10px; line-height:1; padding:4px 6px;
+  border-radius:999px; background:black; border:1px solid rgba(0,255,160,.55);
+}
+.hint-fab.ready{ cursor:pointer; opacity:1; animation: pulse 1.4s infinite ease-in-out; }
+@keyframes pulse { 0%{ box-shadow:0 0 0 0 rgba(0,255,160,.35)} 70%{ box-shadow:0 0 0 12px rgba(0,255,160,0)} 100%{ box-shadow:0 0 0 0 rgba(0,255,160,0)} }
+
+.content{ position:relative; z-index:2; width:auto; max-width:none; margin: 20px; padding: 0 10px; }
+.title{ margin:0 0 10px 0; }
+
+.bar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px}
+.dot{display:none}
+.title{letter-spacing:0; text-transform:none; color:var(--accent); font-weight:700; font-size:14px}
+.badge{padding:.2rem .5rem; border:1px solid rgba(51,255,102,.35); border-radius:2px}
+
+.line{ margin: 0 0 12px; }
+.screen::-webkit-scrollbar{ width:8px }
+.screen::-webkit-scrollbar-thumb{ background:rgba(0,255,160,.25); border-radius:8px }
+
+.line{white-space:pre-wrap; word-break:break-word; margin:0 0 8px}
+.muted{opacity:.7}
+.accent{color:var(--accent); font-weight:700}
+
+/* suppression des contrôles d'invite */
+button#run2:hover{ filter:brightness(1.1) }
+button#run2:active{ transform:translateY(1px) }
+
+.caret{width:10px; height:18px; background:var(--accent); animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.foot{margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; opacity:.8}
+
+/* Mobile */
+@media (max-width: 520px){
+  .screen{min-height:300px}
+  .title{font-size:12px}
+  .terminal{margin:5vh auto}
+}
+
+
+
+/* Utilitaires pour contenu dissimulé */
+.hidden-ip{ display:none }
+.stealth{ color: var(--bg); text-shadow: none }
+/* (supprimé) styles bouton plein écran */
+/* Ancrages d'emplacement */
+.anchor-right{ position:fixed; top:50%; right:12px; transform:translateY(-50%); z-index:1 }
+.anchor-bottom{ position:fixed; bottom:12px; left:50%; transform:translateX(-50%); z-index:1 }
+/* Zones de saisie invisibles mais interactives */
+.ghost-input{
+  position:fixed; z-index:2; opacity:0;
+  width:260px; height:34px; padding:6px 10px;
+  background:transparent; color:var(--bg);
+  border:1px solid transparent; outline:0;
+}
+.ghost-input.ip{ top:20px; right:20px }
+.ghost-input.pwd{ bottom:20px; right:20px }
+.ghost-input.inflow{ position:static; display:block; margin:8px 20px; width:min(420px, 90vw) }
+.content-input{ position:relative; z-index:2; margin: 10px 0 0 20px }
+.is-hidden{ display:none }
+
+/* Bouton de téléchargement (initialement caché) */
+.ghost-btn{
+  position:fixed; bottom:64px; right:20px; z-index:3;
+  display:none; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:6px;
+  background:linear-gradient(180deg, rgba(0,255,160,.25), rgba(0,255,160,.15));
+  border:1px solid rgba(0,255,160,.45); color:var(--fg);
+  cursor:pointer; box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,255,150,.12);
+}
+.ghost-btn.show{ display:inline-flex }
+.ghost-btn.inflow{ position:static; margin:8px 20px }
+
+/* Message d'erreur discret */
+.auth-error{ position:fixed; top:16px; left:16px; z-index:3; font-size:12px; color:#ff4d4d; opacity:.9 }
+.auth-error.inflow{ position:static; margin:6px 20px }
+
+/* Indicateur de saisie (curseur clignotant) */
+.ghost-prompt{
+  position:fixed; z-index:2; display:flex; align-items:center; gap:8px;
+  color:var(--fg); opacity:.85; user-select:none; cursor:text;
+}
+.ghost-prompt.ip{ top:20px; right:20px }
+.ghost-prompt.pwd{ bottom:20px; right:20px }
+.ghost-prompt.inflow{ position:static; margin: 8px 20px }
+.ghost-prompt.is-hidden{ display:none }
+.ghost-prompt.inline{ position:static; display:inline-flex; margin:0 0 0 6px; vertical-align:baseline }
